@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.blood text eol=lf
+*.md text eol=lf
+*.exe binary
+*.dll binary
+*.lib binary

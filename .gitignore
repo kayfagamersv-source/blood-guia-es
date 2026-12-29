@@ -1,0 +1,13 @@
+# Artefactos de compilación de Blood
+*.exe
+*.pdb
+*.dll
+*.lib
+*.ir
+build/
+target/
+dist/
+
+# Sistema
+.DS_Store
+Thumbs.db

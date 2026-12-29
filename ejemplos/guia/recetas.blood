@@ -1,0 +1,42 @@
+namespace guia.recetas
+
+/// Configuración leída de un JSON.
+@derive(Copy, std.Json, Eq, std.Show)
+pub struct Config {
+    pub pagina: u64
+}
+
+/// Lee `config.json`; si no existe o no es válido, usa 25.
+pub fn leer_pagina() -> u64 needs { std.sys.Fs } {
+    let texto = std.sys.Fs.read_text("config.json") ?? ""
+    let cfg = std.json.decode<Config>(texto) ?? Config { pagina: 25 }
+    cfg.pagina
+}
+
+/// Cuenta palabras separadas por espacios y las devuelve de más a menos frecuente.
+pub fn contar_palabras(texto: str) -> Vec<(str, u64)> {
+    let m = guia.colecciones.frecuencias(texto.trim().split(" "))
+    let salida: Vec<(str, u64)> = []
+    for k in m.keys_view() {
+        salida.push((k.clone(), m.lookup(k) ?? 0))
+    }
+    salida.sort_by { a, b => b.1.cmp(a.1) }
+    salida
+}
+
+test "config.json en MemFs, con valor por defecto" {
+    provide { std.sys.MemFs } {
+        assert leer_pagina() == 25
+        std.sys.write_text("config.json", "{\"pagina\": 100}")?
+        assert leer_pagina() == 100
+        std.sys.write_text("config.json", "roto")?
+        assert leer_pagina() == 25
+    }
+}
+
+test "contar palabras y ordenar" {
+    let top = contar_palabras("hola mundo hola")
+    assert top.len() == 2
+    assert top[0].0 == "hola" && top[0].1 == 2
+    assert top[1].0 == "mundo" && top[1].1 == 1
+}

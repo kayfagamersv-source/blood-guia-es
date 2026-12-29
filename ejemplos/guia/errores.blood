@@ -1,0 +1,80 @@
+namespace guia.errores
+
+/// Un tipo de error es una struct o enum normal que deriva `Copy`/`Show` si hace falta.
+@derive(Copy, Eq, std.Show)
+pub struct Limite {
+    pub max: u64
+}
+
+/// `fails { E }` declara los fallos; `fail E { .. }` los lanza.
+pub fn validar_edad(edad: u64) -> u64 fails { Limite } {
+    if edad > 120 {
+        fail Limite { max: 120 }
+    }
+    edad
+}
+
+/// `??` sustituye cualquier fallo por un valor por defecto.
+pub fn validar_edad_o(edad: u64, por_defecto: u64) -> u64 {
+    validar_edad(edad) ?? por_defecto
+}
+
+/// `try { .. } catch { .. }` captura fallos concretos.
+pub fn describir_edad(edad: u64) -> str {
+    let valida = try {
+        validar_edad(edad)?
+    } catch {
+        Limite { max } => {
+            return "La edad no puede superar $max"
+        }
+    }
+    "Edad registrada: $valida"
+}
+
+/// `fails { .. }` en `main`/tests se propaga con `?`; el test declara sus fallos
+/// implícitamente (aquí usamos `??` para no declarar nada).
+pub fn doble_validado(edad: u64) -> u64 {
+    let a = validar_edad(edad) ?? 0
+    a * 2
+}
+
+test "fallos con ? y ??" {
+    assert validar_edad(30)? == 30
+    assert validar_edad_o(200, 18) == 18
+    assert describir_edad(30) == "Edad registrada: 30"
+    assert describir_edad(200) == "La edad no puede superar 120"
+    assert doble_validado(10) == 20
+    assert doble_validado(500) == 0
+}
+
+/// Fallos con `?` dentro de un test: el test los propaga y Blood los convierte en fallo del test.
+test "propagar con ?" {
+    assert validar_edad(50)? == 50
+    assert (try validar_edad(999)) is .Err(Limite { max: 120 })
+}
+
+/// Un `Option` para ausencia esperada; `Result` para resultados con error.
+pub fn dividir(a: u64, b: u64) -> Option<u64> {
+    if b == 0 { .None } else { .Some(a / b) }
+}
+
+@derive(Copy, Eq, std.Show)
+pub struct DivisionPorCero {}
+
+pub fn dividir_resultado(a: u64, b: u64) -> Result<u64, DivisionPorCero> {
+    if b == 0 {
+        .Err(DivisionPorCero {})
+    } else {
+        .Ok(a / b)
+    }
+}
+
+test "Option y Result" {
+    assert dividir(10, 2) == .Some(5)
+    assert dividir(10, 0) == .None
+    assert (dividir(10, 2) ?? 0) == 5
+    assert dividir_resultado(9, 3).is_ok()
+    assert dividir_resultado(9, 0).is_err()
+    let r = dividir_resultado(9, 0).err()
+    assert r is .Some(DivisionPorCero {})
+}

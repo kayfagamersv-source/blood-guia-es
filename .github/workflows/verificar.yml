@@ -1,0 +1,36 @@
+name: Verificar ejemplos
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ejemplos:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Clang
+        run: sudo apt-get update && sudo apt-get install -y clang
+
+      - name: Instalar Blood
+        run: |
+          curl -fsSL https://blood-lang.org/install.sh | sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+
+      - name: Comprobar versión
+        run: blood --version
+
+      - name: Verificar paquete de ejemplos
+        working-directory: ejemplos/guia
+        run: |
+          blood check
+          blood test
+          blood lint
+
+      - name: Verificar ejemplo CLI
+        working-directory: ejemplos/cli
+        run: |
+          blood check
+          blood test
+          blood lint

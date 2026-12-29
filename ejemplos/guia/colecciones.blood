@@ -1,0 +1,56 @@
+namespace guia.colecciones
+
+/// Literales de `Vec`, `push`, `len()`, `for`.
+pub fn pares_hasta(n: u64) -> Vec<u64> {
+    let xs: Vec<u64> = []
+    for i in 0..n {
+        xs.push(i * 2)
+    }
+    xs
+}
+
+/// `Vec.filled`, ordenar con `sort` / `sort_by` y closures.
+pub fn top3(move xs: Vec<i64>) -> Vec<i64> {
+    xs.sort_by { a, b => b.cmp(a) }
+    xs.slice(0, std.num.min(xs.len(), 3))
+}
+
+/// `Map<K, V>` mantiene orden de inserción; `lookup` devuelve `Option`.
+pub fn frecuencias(palabras: Vec<str>) -> Map<str, u64> {
+    let m: Map<str, u64> = Map.new()
+    for p in palabras {
+        let actual = m.lookup(p) ?? 0
+        m.insert(p.clone(), actual + 1)
+    }
+    m
+}
+
+/// `Set<T>` para unicidad.
+pub fn unicos(xs: Vec<str>) -> Vec<str> {
+    let vistos: Set<str> = Set.new()
+    let salida: Vec<str> = []
+    for x in xs {
+        if vistos.insert(x.clone()) {
+            salida.push(x.clone())
+        }
+    }
+    salida
+}
+
+/// Comprehensions de lista.
+pub fn cuadrados(n: u64) -> Vec<u64> {
+    [i * i for i in 0..n]
+}
+
+test "colecciones" {
+    assert pares_hasta(4) == [0, 2, 4, 6]
+    assert top3([5, -1, 9, 2]) == [9, 5, 2]
+    assert cuadrados(4) == [0, 1, 4, 9]
+
+    let m = frecuencias(["a", "b", "a", "c", "a"])
+    assert m.len() == 3
+    assert (m.lookup("a") ?? 0) == 3
+    assert m.lookup("z") is .None
+
+    assert unicos(["x", "y", "x", "z"]) == ["x", "y", "z"]
+}

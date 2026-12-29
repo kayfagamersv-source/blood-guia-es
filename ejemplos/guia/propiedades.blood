@@ -1,0 +1,19 @@
+namespace guia.propiedades
+
+/// `page_count` redondea hacia arriba: todas las filas caben en las páginas.
+pub fn paginas(filas: u64) -> u64 {
+    (filas + 24) / 25
+}
+
+/// Test de propiedad: `(seed: u64, mut random: std.Tape)` se ejecuta con varias semillas.
+/// `random.pick(1000)` genera un u64 en 0..1000.
+test "todas las filas caben en las páginas" (seed: u64, mut random: std.Tape) {
+    let filas = random.pick(1000)
+    assert paginas(filas) * 25 >= filas
+}
+
+/// Test de propiedad que también encoge (shrink) un fallo si aparece.
+test "el doble nunca es menor" (seed: u64, mut random: std.Tape) {
+    let n = random.pick(1_000_000)
+    assert n + n >= n
+}

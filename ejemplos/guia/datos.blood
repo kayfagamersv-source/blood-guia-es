@@ -1,0 +1,52 @@
+namespace guia.datos
+
+/// `@derive(std.Json)` genera `encode`/`decode` para la struct.
+/// Los campos que uses fuera del paquete llevan `pub`.
+@derive(std.Json, Eq, std.Show)
+pub struct Usuario {
+    pub id: i64
+    pub nombre: str
+}
+
+@derive(std.Json, Eq, std.Show)
+pub struct Equipo {
+    pub nombre: str
+    pub miembros: Vec<Usuario>
+}
+
+pub fn usuario_a_json(u: Usuario) -> str {
+    std.json.encode(u)
+}
+
+pub fn usuario_desde_json(texto: str) -> Usuario {
+    std.json.decode<Usuario>(texto) ?? Usuario { id: 0, nombre: "desconocido" }
+}
+
+test "JSON con @derive" {
+    let u = Usuario { id: 42, nombre: "Ada" }
+    let texto = usuario_a_json(u)
+    assert texto.contains("\"nombre\"")
+    let vuelta = usuario_desde_json(texto)
+    assert vuelta == u
+
+    let e = Equipo { nombre: "blood", miembros: [u] }
+    let json = std.json.encode(e)
+    assert std.json.decode<Equipo>(json)? == e
+    assert usuario_desde_json("no es json").nombre == "desconocido"
+}
+
+/// `std.json.Cursor` recorre JSON sin asignar; falla con `std.json.Bad`.
+pub fn campo_id(texto: str) -> u64 {
+    let bytes = std.bytes.of_str(texto)
+    let cursor = std.json.Cursor.new(bytes.view_of())
+    try {
+        cursor.field("id")?.as_u64()?
+    } catch {
+        std.json.Bad { .. } => 0
+    }
+}
+
+test "cursor JSON" {
+    assert campo_id("{\"id\": 7}") == 7
+    assert campo_id("{\"otro\": 1}") == 0
+}

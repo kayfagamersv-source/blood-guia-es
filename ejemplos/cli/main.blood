@@ -1,0 +1,24 @@
+namespace cli_ejemplo
+
+/// Lee el archivo indicado como primer argumento o, si no hay argumentos, stdin,
+/// y escribe el contenido en stdout.
+///
+/// Uso:
+///   blood run -- archivo.txt
+///   echo hola | blood run
+pub fn main() fails { std.sys.IoError, Malformed } {
+    provide { std.sys.Host } {
+        let a = std.os.args()
+        let s = if a.len() > 0 {
+            std.sys.Fs.read_text(a[0])?
+        } else {
+            std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+        }
+        std.sys.Stdio.write_out(s)?
+    }
+}
+
+test "procesar texto: contar líneas" {
+    let texto = "uno\ndos\ntres\n"
+    assert texto.lines().len() == 3
+}

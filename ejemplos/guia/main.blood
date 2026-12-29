@@ -1,0 +1,78 @@
+namespace guia
+
+priv fn linea(s: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$s\n")?
+}
+
+/// Recorrido de la guía: cada módulo de este paquete se usa desde aquí
+/// y cada función tiene su test en el mismo archivo.
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    linea(guia.basicos.saludar("mundo"))?
+    let suma = guia.basicos.sumar(2, 3)
+    linea("2 + 3 = $suma")?
+    let n = 1
+    guia.basicos.bump(mut n)
+    linea("bump(1) = $n")?
+    let fact = guia.basicos.factorial(5)
+    linea("5! = $fact")?
+    let fib = guia.basicos.fibonacci(10)
+    linea("fib(10) = $fib")?
+    let p = guia.basicos.Punto { x: 2, y: 5 }
+    let ps = p.suma()
+    linea("Punto(2,5).suma() = $ps")?
+    let ds = guia.basicos.dobles([1, 2, 3])
+    linea("dobles([1,2,3]).len() = ${ds.len()}")?
+    let po = guia.basicos.primero_o([], 9)
+    linea("primero_o([], 9) = $po")?
+    let my = guia.basicos.mayor<u64>(3, 9)
+    linea("mayor(3, 9) = $my")?
+
+    linea(guia.errores.describir_edad(30))?
+    linea(guia.errores.describir_edad(200))?
+    let vo = guia.errores.validar_edad_o(200, 18)
+    linea("validar_edad_o(200, 18) = $vo")?
+    let dv = guia.errores.doble_validado(10)
+    linea("doble_validado(10) = $dv")?
+    let div = guia.errores.dividir(10, 2) ?? 0
+    linea("dividir(10, 2) = $div")?
+    let ok = guia.errores.dividir_resultado(9, 3).is_ok()
+    linea("dividir_resultado(9, 3).is_ok() = $ok")?
+
+    let ph = guia.colecciones.pares_hasta(4)
+    linea("pares_hasta(4).len() = ${ph.len()}")?
+    let t3 = guia.colecciones.top3([5, -1, 9, 2])
+    linea("top3([5,-1,9,2])[0] = ${t3[0]}")?
+    let m = guia.colecciones.frecuencias(["a", "b", "a"])
+    let fa = m.lookup("a") ?? 0
+    linea("frecuencias: a = $fa")?
+    let uq = guia.colecciones.unicos(["x", "y", "x"])
+    linea("unicos([x,y,x]).len() = ${uq.len()}")?
+    let cua = guia.colecciones.cuadrados(4)
+    linea("cuadrados(4).len() = ${cua.len()}")?
+
+    linea("invertir(abc) = ${guia.efectos.invertir("abc")}")?
+    let nor = guia.efectos.normalizar_espacios("  hola   mundo  ")
+    linea("normalizar_espacios = $nor")?
+    provide { std.sys.MemFs } {
+        guia.efectos.guardar_pagina(50)?
+        let tp = guia.efectos.tamano_pagina()
+        linea("tamano_pagina() en MemFs = $tp")?
+        std.sys.write_text("config.json", "{\"pagina\": 100}")?
+        let cfg = guia.recetas.leer_pagina()
+        linea("config.json pagina = $cfg")?
+    }
+    let top = guia.recetas.contar_palabras("hola mundo hola")
+    linea("palabra top = ${top[0].0} (${top[0].1})")?
+
+    let u = guia.datos.Usuario { id: 42, nombre: "Ada" }
+    let json = guia.datos.usuario_a_json(u)
+    linea("json = $json")?
+    let nombre = guia.datos.usuario_desde_json(json).nombre
+    linea("usuario desde json = $nombre")?
+    let id = guia.datos.campo_id(json)
+    linea("campo_id = $id")?
+
+    let pag = guia.propiedades.paginas(26)
+    linea("paginas(26) = $pag")?
+    linea("Listo: ejecuta `blood test` para probar todos los ejemplos.")?
+}

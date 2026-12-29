@@ -1,0 +1,5 @@
+Package {
+    name: "guia"
+    version: "0.1.0"
+    entry: "guia.main"
+}

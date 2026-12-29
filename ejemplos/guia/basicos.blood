@@ -1,0 +1,81 @@
+namespace guia.basicos
+
+/// Un punto en el plano. `@derive(Copy)` lo hace copiable bit a bit.
+@derive(Copy, Eq, std.Show)
+pub struct Punto {
+    pub x: i64
+    pub y: i64
+}
+
+/// Un método: el primer parámetro es el receptor, se llama `p.suma()`.
+pub fn Punto.suma(p: Punto) -> i64 { p.x + p.y }
+
+/// Una función libre. Los parámetros se prestan (borrow) por defecto.
+pub fn sumar(a: u64, b: u64) -> u64 { a + b }
+
+/// Los parámetros mutables se marcan `mut` y se pasan como `bump(mut n)`.
+pub fn bump(mut n: u64) { n += 1 }
+
+/// `let` ya es mutable: no existe `let mut`.
+pub fn factorial(n: u64) -> u64 {
+    let acc: u64 = 1
+    for i in 1..=n {
+        acc *= i
+    }
+    acc
+}
+
+/// `loop` con estado tipado y `continue(..)`.
+pub fn fibonacci(n: u64) -> u64 {
+    loop (i: u64 = 0, a: u64 = 0, b: u64 = 1) {
+        if i >= n { break a }
+        continue(i + 1, b, a + b)
+    }
+}
+
+/// Interpolación de cadenas con `$nombre` y `${expresión}`.
+pub fn saludar(nombre: str) -> str {
+    "Hola, $nombre!"
+}
+
+/// Un closure con sintaxis `{ x => ... }` pasado a un método de `Vec`.
+pub fn dobles(xs: Vec<u64>) -> Vec<u64> {
+    xs.map { x => x * 2 }
+}
+
+/// Patrón `if x is .Some(v)` sobre un `Option`.
+pub fn primero_o(xs: Vec<u64>, por_defecto: u64) -> u64 {
+    let primero = xs.get_cloned(0)
+    if primero is .Some(v) { v } else { por_defecto }
+}
+
+/// Genéricos con cota `Ord + Copy`.
+pub fn mayor<T: std.Ord + std.Copy>(move a: T, move b: T) -> T {
+    match a.cmp(b) {
+        .Less => b,
+        _ => a,
+    }
+}
+
+test "básicos" {
+    let letras: Vec<u8> = ['a', 'b']
+    assert letras[0] == 'a'
+    assert sumar(2, 3) == 5
+    let n = 1
+    bump(mut n)
+    assert n == 2
+    assert factorial(5) == 120
+    assert fibonacci(10) == 55
+    assert saludar("Ada") == "Hola, Ada!"
+    assert dobles([1, 2, 3]) == [2, 4, 6]
+    assert primero_o([], 9) == 9
+    assert primero_o([7, 8], 9) == 7
+    assert mayor<u64>(3, 9) == 9
+}
+
+test "structs y métodos" {
+    let p = Punto { x: 2, y: 5 }
+    assert p.suma() == 7
+    let q = Punto { x: 2, y: 5 }
+    assert p == q
+}
