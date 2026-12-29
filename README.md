@@ -3,8 +3,11 @@
 [![Verificar ejemplos](https://github.com/kayfagamersv-source/blood-guia-es/actions/workflows/verificar.yml/badge.svg)](https://github.com/kayfagamersv-source/blood-guia-es/actions/workflows/verificar.yml)
 ![Blood 0.0.26](https://img.shields.io/badge/Blood-0.0.26-blue)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+[![Sitio web](https://img.shields.io/badge/sitio%20web-leer%20en%20l%C3%ADnea-b3001b)](https://kayfagamersv-source.github.io/blood-guia-es/)
 
 **La guía comunitaria de [Blood](https://github.com/anomalyco/blood) en español**: un recorrido propio, práctico y verificado para que los hispanohablantes tengan la opción de aprender Blood sin barrera de idioma, desde la instalación hasta un proyecto completo compilado.
+
+📖 **Léela como sitio web:** <https://kayfagamersv-source.github.io/blood-guia-es/> — la misma guía con menú lateral, buscador y botón para copiar el código.
 
 > **Proyecto de comunidad, no oficial.** Esta guía no pertenece a *anomalyco*. Blood es MIT y su documentación oficial manda: [README](https://github.com/anomalyco/blood#readme) · [web](https://blood-lang.org) · [changelog](https://blood-lang.org/changelog) · [guía oficial](https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md).
 >

@@ -1,0 +1,18 @@
+﻿- [🏠 Inicio](/README.md)
+- [🚪 Ruta de aprendizaje](/RUTA.md)
+- **Capítulos**
+- [01 · Instalación](/docs/01-instalacion.md)
+- [02 · Primer proyecto](/docs/02-primer-proyecto.md)
+- [03 · El lenguaje](/docs/03-lenguaje.md)
+- [04 · Errores y efectos](/docs/04-errores-y-efectos.md)
+- [05 · Datos y stdlib](/docs/05-datos-y-stdlib.md)
+- [06 · Testing y concurrencia](/docs/06-testing-y-concurrencia.md)
+- [07 · Recetas](/docs/07-recetas.md)
+- [08 · Trampas y recursos](/docs/08-trampas-y-recursos.md)
+- [09 · Novedades y actualizaciones](/docs/09-novedades.md)
+- [10 · Proyecto práctico: CLI de tareas](/docs/10-proyecto-tareas.md)
+- [11 · Glosario y FAQ](/docs/11-glosario-y-faq.md)
+- **Extras**
+- [📎 Anexo rápido](/ANEXO.md)
+- [🤝 Contribuir](/CONTRIBUTING.md)
+- [⭐ Blood oficial](https://github.com/anomalyco/blood)

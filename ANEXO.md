@@ -3,6 +3,7 @@
 Este anexo está pensado para **copiarse o enlazarse desde otros repositorios, cursos, notas o documentación** que quieran incluir Blood en español sin duplicar la guía completa.
 
 - **Guía completa:** <https://github.com/kayfagamersv-source/blood-guia-es>
+- **Sitio web (mejor lectura):** <https://kayfagamersv-source.github.io/blood-guia-es/>
 - **Ruta de aprendizaje:** <https://github.com/kayfagamersv-source/blood-guia-es/blob/main/RUTA.md>
 - **Proyecto práctico (CLI de tareas):** <https://github.com/kayfagamersv-source/blood-guia-es/blob/main/docs/10-proyecto-tareas.md>
 - **Repositorio oficial de Blood:** <https://github.com/anomalyco/blood>
@@ -17,6 +18,7 @@ Pega este bloque en el README o la documentación de tu proyecto:
 
 Guía práctica de Blood (instalación, lenguaje, testing y recetas) en español,
 con ejemplos verificados: https://github.com/kayfagamersv-source/blood-guia-es
+Léela en línea: https://kayfagamersv-source.github.io/blood-guia-es/
 
 - Ruta de aprendizaje paso a paso: https://github.com/kayfagamersv-source/blood-guia-es/blob/main/RUTA.md
 - Proyecto práctico (CLI de tareas): https://github.com/kayfagamersv-source/blood-guia-es/blob/main/docs/10-proyecto-tareas.md
@@ -143,6 +145,7 @@ Resultado esperado con Blood `0.0.26`: `ok: check`, 19 tests pasados, `ok: 0 lin
 | Recurso | Enlace |
 |---|---|
 | Guía completa en español | <https://github.com/kayfagamersv-source/blood-guia-es> |
+| Sitio web (mejor lectura) | <https://kayfagamersv-source.github.io/blood-guia-es/> |
 | Ruta de aprendizaje | [`RUTA.md`](RUTA.md) |
 | Proyecto práctico: CLI de tareas | [`docs/10-proyecto-tareas.md`](docs/10-proyecto-tareas.md) |
 | Novedades y actualizaciones | [`docs/09-novedades.md`](docs/09-novedades.md) |

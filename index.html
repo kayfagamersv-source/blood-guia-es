@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Blood en Español</title>
+  <meta name="description" content="Guía comunitaria de Blood en español: instalación, lenguaje, errores y efectos, testing, recetas, proyecto práctico y ejemplos verificados.">
+  <link rel="canonical" href="https://kayfagamersv-source.github.io/blood-guia-es/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A9%B8%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+  <style>
+    :root {
+      --theme-color: #b3001b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .sidebar {
+      background: #101214;
+      border-right: 1px solid #1f2328;
+    }
+    .sidebar .app-name {
+      margin: 0 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #262b31;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .sidebar .app-name a {
+      color: #fff;
+    }
+    .sidebar ul li a {
+      color: #c9d1d9;
+      font-size: 14px;
+    }
+    .sidebar ul li a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+    .sidebar ul li.active > a {
+      color: #ff6b6b;
+      border-right: 3px solid var(--theme-color);
+      font-weight: 600;
+    }
+    .sidebar ul li ul li a {
+      color: #9da7b3;
+      font-size: 13px;
+    }
+    .sidebar .search {
+      margin-bottom: 14px;
+      padding: 0 16px;
+    }
+    .sidebar .search input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      background: #1a1d21;
+      border: 1px solid #2d333b;
+      border-radius: 6px;
+      color: #e6edf3;
+    }
+    .sidebar .search input::placeholder {
+      color: #8b949e;
+    }
+    .sidebar .search .matching-post {
+      border-bottom: 1px solid #2d333b;
+    }
+    .sidebar .search h2 {
+      color: #e6edf3;
+      font-size: 14px;
+    }
+    .sidebar .search p {
+      color: #b1bac4;
+      font-size: 12px;
+    }
+    .sidebar .search .search-keyword {
+      color: #ff7b72;
+    }
+    .markdown-section {
+      max-width: 980px;
+      overflow-wrap: break-word;
+    }
+    .markdown-section pre > code {
+      font-size: 0.86em;
+      line-height: 1.55;
+    }
+    .markdown-section blockquote {
+      border-left: 4px solid var(--theme-color);
+      background: #fff5f5;
+      padding: 8px 16px;
+      color: #3b3b3b;
+    }
+    .markdown-section h1, .markdown-section h2 {
+      letter-spacing: -0.015em;
+    }
+    @media screen and (max-width: 768px) {
+      .sidebar .search {
+        padding: 0 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">Cargando la guía…</div>
+
+  <script>
+    window.$docsify = {
+      name: 'Guía Blood en Español',
+      repo: 'kayfagamersv-source/blood-guia-es',
+      homepage: 'README.md',
+      loadSidebar: true,
+      subMaxLevel: 2,
+      maxLevel: 3,
+      relativePath: true,
+      auto2top: true,
+      externalLinkTarget: '_blank',
+      notFoundPage: '_404.md',
+      search: {
+        paths: 'auto',
+        placeholder: 'Buscar en la guía…',
+        noData: 'Sin resultados',
+        maxAge: 86400000,
+        depth: 4
+      },
+      copyCode: {
+        buttonText: 'Copiar',
+        errorText: 'Error',
+        successText: 'Copiado'
+      },
+      plugins: [
+        function (hook) {
+          var repo = 'https://github.com/kayfagamersv-source/blood-guia-es';
+          function repoUrl(path, isDir) {
+            var parts = [];
+            path.split('/').forEach(function (p) {
+              if (!p || p === '.') return;
+              if (p === '..') parts.pop(); else parts.push(p);
+            });
+            return repo + (isDir ? '/tree/main/' : '/blob/main/') + parts.join('/');
+          }
+          hook.doneEach(function () {
+            document.querySelectorAll('.markdown-section a[href]').forEach(function (a) {
+              var href = a.getAttribute('href');
+              if (!href || /^(https?:|mailto:|#(?!\/))/.test(href)) return;
+              var raw = href.indexOf('#/') === 0 ? href.slice(1) : href;
+              raw = raw.split('?')[0].split('#')[0];
+              var path;
+              try { path = decodeURIComponent(raw); } catch (e) { path = raw; }
+              path = path.replace(/^\/+/, '');
+              var isDir = path.indexOf('ejemplos/') === 0 && (path.slice(-1) === '/' || !/\.[a-z0-9]+$/i.test(path));
+              var isFile = path === 'LICENSE' || (path.indexOf('ejemplos/') === 0 && !isDir);
+              if (!isDir && !isFile) return;
+              a.setAttribute('href', repoUrl(path, isDir));
+              a.setAttribute('target', '_blank');
+              a.setAttribute('rel', 'noopener');
+            });
+          });
+        }
+      ]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@3.0.2/dist/docsify-copy-code.min.js"></script>
+</body>
+</html>

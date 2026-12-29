@@ -2,6 +2,8 @@
 
 ¿Llegaste aquí buscando Blood en español? Esta es la ruta recomendada, de cero a un proyecto propio compilado. Cada etapa enlaza el capítulo de la guía y el ejemplo que puedes ejecutar para comprobar que todo funciona.
 
+📖 También puedes leer la ruta como sitio web: <https://kayfagamersv-source.github.io/blood-guia-es/#/RUTA>.
+
 > Tiempo total estimado: **3 a 4 horas**. Puedes hacer las etapas en orden o saltar a la que necesites. Si ya programas, ve directo a la [Etapa 2](#etapa-2--el-lenguaje-sintaxis-errores-y-efectos-1-h).
 
 ## Etapa 0 · Instala Blood (15 min)
