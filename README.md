@@ -6,6 +6,12 @@ Guía de uso de **[Blood](https://github.com/anomalyco/blood)**, el lenguaje de 
 >
 > **Versión de referencia:** Blood `0.0.26` (diciembre de 2026). Blood está en **pre-alpha temprana**: no hay compatibilidad hacia atrás antes de 1.0 y algunas partes (cripto/TLS) no están auditadas. No lo uses en producción todavía.
 
+> 🚪 **¿Primera vez aquí?** Sigue la **[Ruta de aprendizaje](RUTA.md)**: te lleva de la instalación a tu primer ejecutable en 5 etapas, con ejercicios y un mapa del repositorio.
+>
+> 📎 **¿Quieres compartir esta guía como anexo** en tu repo, curso o notas? Usa **[`ANEXO.md`](ANEXO.md)**: referencia rápida y bloque listo para copiar que enlaza de vuelta a este repositorio y al proyecto oficial.
+>
+> ⭐ **Ruta al proyecto original:** todo lo que aprendas aquí nace de **[anomalyco/blood](https://github.com/anomalyco/blood)**. Pasa por el repositorio oficial, dale una estrella y comparte tus hallazgos en sus issues.
+
 ---
 
 ## ¿Por qué Blood?
@@ -39,8 +45,10 @@ blood build hello.main -o hello.exe
 
 La guía completa está en [`docs/`](docs/):
 
-| Capítulo | Qué aprendes |
+| Página | Qué aprendes |
 |---|---|
+| [Ruta de aprendizaje](RUTA.md) | Itinerario de 5 etapas con tiempos, ejercicios y mapa del repositorio para quienes llegan por primera vez |
+| [Anexo](ANEXO.md) | Referencia rápida y bloque listo para enlazar esta guía como anexo desde otros repositorios |
 | [01 · Instalación](docs/01-instalacion.md) | Requisitos en Windows, macOS y Linux, herramienta LLVM, PATH, editor y *skill* para agentes |
 | [02 · Primer proyecto](docs/02-primer-proyecto.md) | `blood new`, estructura de un paquete, `check`/`test`/`run`/`build`/`lint`, qué hace cada comando |
 | [03 · El lenguaje](docs/03-lenguaje.md) | Variables, tipos, funciones, control de flujo, structs, enums, `match`, genéricos, closures, ownership y módulos |
