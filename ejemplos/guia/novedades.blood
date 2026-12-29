@@ -1,0 +1,59 @@
+namespace guia.novedades
+
+/// `NonEmptyVec` (nuevo en v0.0.26): un vector que siempre tiene al menos un elemento.
+pub fn minimo_y_longitud() -> (u64, u64) {
+    let n = std.NonEmptyVec.one(10u64)
+    n.push(20u64)
+    (n.first().to_owned(), n.len())
+}
+
+/// `NonEmptyVec.from_vec` devuelve `Err` con el vector original si está vacío.
+pub fn contar_si_no_vacio(xs: Vec<u64>) -> u64 {
+    match std.NonEmptyVec.from_vec(xs.clone()) {
+        .Ok(n) => n.len(),
+        .Err(v) => v.len(),
+    }
+}
+
+/// `Option.cloned` convierte `Option<view T>` en `Option<T>` copiando el valor.
+pub fn segundo_clonado(xs: Vec<u64>) -> Option<u64> {
+    std.Option.cloned(xs.get_view(1))
+}
+
+/// Matemáticas `f64` añadidas en v0.0.26.
+pub fn hipotenusa(a: f64, b: f64) -> f64 {
+    std.f64.sqrt(a * a + b * b)
+}
+
+/// `Bytes.with_vec` presta el buffer interno como `mut Vec<u8>`.
+pub fn bytes_anexando(extra: u8) -> str {
+    let b = std.bytes.Bytes.new()
+    b.push_byte(65)
+    b.with_vec { mut v =>
+        v.push(extra)
+    }
+    b.to_str() ?? ""
+}
+
+test "novedades v0.0.26" {
+    let (primero, largo) = minimo_y_longitud()
+    assert primero == 10 && largo == 2
+    assert contar_si_no_vacio([1, 2, 3]) == 3
+    assert contar_si_no_vacio([]) == 0
+    if segundo_clonado([4, 8, 15]) is .Some(v) {
+        assert v == 8
+    } else {
+        assert false
+    }
+    assert segundo_clonado([4]) is .None
+    assert hipotenusa(3.0f64, 4.0f64) == 5.0f64
+    assert std.f64.abs(-2.5f64) == 2.5f64
+    assert bytes_anexando(66) == "AB"
+    if std.NonZeroU64.new(3) is .Some(n) {
+        let tres = std.NonEmptyVec.filled(n, 9u64)
+        assert tres.len() == 3 && tres.first().to_owned() == 9 && tres.last().to_owned() == 9
+    } else {
+        assert false
+    }
+    assert std.NonZeroU64.new(0) is .None
+}

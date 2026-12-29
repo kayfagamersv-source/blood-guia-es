@@ -1,0 +1,14 @@
+namespace tareas.almacen
+
+const ARCHIVO: str = "tareas.json"
+
+/// Carga la lista; si el archivo no existe o está roto, devuelve una lista vacía.
+pub fn cargar() -> tareas.modelo.ListaTareas needs { std.sys.Fs } {
+    let texto = std.sys.Fs.read_text(ARCHIVO) ?? ""
+    std.json.decode<tareas.modelo.ListaTareas>(texto) ?? tareas.modelo.ListaTareas.vacia()
+}
+
+/// Guarda la lista como JSON.
+pub fn guardar(l: tareas.modelo.ListaTareas) -> () needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.write_text(ARCHIVO, std.json.encode(l))?
+}

@@ -3,6 +3,8 @@
 Este anexo está pensado para **copiarse o enlazarse desde otros repositorios, cursos, notas o documentación** que quieran incluir Blood en español sin duplicar la guía completa.
 
 - **Guía completa:** <https://github.com/kayfagamersv-source/blood-guia-es>
+- **Ruta de aprendizaje:** <https://github.com/kayfagamersv-source/blood-guia-es/blob/main/RUTA.md>
+- **Proyecto práctico (CLI de tareas):** <https://github.com/kayfagamersv-source/blood-guia-es/blob/main/docs/10-proyecto-tareas.md>
 - **Repositorio oficial de Blood:** <https://github.com/anomalyco/blood>
 - **Versión de referencia:** Blood `0.0.26` (pre-alpha, sin compatibilidad hacia atrás antes de 1.0; cripto/TLS sin auditar).
 
@@ -17,6 +19,7 @@ Guía práctica de Blood (instalación, lenguaje, testing y recetas) en español
 con ejemplos verificados: https://github.com/kayfagamersv-source/blood-guia-es
 
 - Ruta de aprendizaje paso a paso: https://github.com/kayfagamersv-source/blood-guia-es/blob/main/RUTA.md
+- Proyecto práctico (CLI de tareas): https://github.com/kayfagamersv-source/blood-guia-es/blob/main/docs/10-proyecto-tareas.md
 - Referencia rápida: https://github.com/kayfagamersv-source/blood-guia-es/blob/main/ANEXO.md
 - Proyecto oficial: https://github.com/anomalyco/blood
 ```
@@ -133,7 +136,7 @@ blood lint
 blood run
 ```
 
-Resultado esperado con Blood `0.0.26`: `ok: check`, 18 tests pasados, `ok: 0 lint findings` y una demo por pantalla.
+Resultado esperado con Blood `0.0.26`: `ok: check`, 19 tests pasados, `ok: 0 lint findings` y una demo por pantalla.
 
 ## Más recursos
 
@@ -141,8 +144,12 @@ Resultado esperado con Blood `0.0.26`: `ok: check`, 18 tests pasados, `ok: 0 lin
 |---|---|
 | Guía completa en español | <https://github.com/kayfagamersv-source/blood-guia-es> |
 | Ruta de aprendizaje | [`RUTA.md`](RUTA.md) |
+| Proyecto práctico: CLI de tareas | [`docs/10-proyecto-tareas.md`](docs/10-proyecto-tareas.md) |
+| Novedades y actualizaciones | [`docs/09-novedades.md`](docs/09-novedades.md) |
+| Glosario y preguntas frecuentes | [`docs/11-glosario-y-faq.md`](docs/11-glosario-y-faq.md) |
 | Blood oficial | <https://github.com/anomalyco/blood> |
 | Web oficial | <https://blood-lang.org> |
+| Changelog oficial | <https://blood-lang.org/changelog> |
 | Skill para agentes | <https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md> |
 | Issues (reportes e ideas) | <https://github.com/anomalyco/blood/issues> |
 

@@ -1,0 +1,95 @@
+namespace tareas
+
+priv fn ayuda() -> str {
+    "Uso: tareas <comando>\n  agregar <texto>   Añade una tarea\n  listar            Muestra las tareas\n  hecha <id>        Marca una tarea como hecha\n"
+}
+
+/// Ejecuta un comando de la CLI. Los tests la llaman con un `MemFs` y `Stdio.Capture`.
+pub fn ejecutar(argumentos: Vec<str>) -> () needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let lista = tareas.almacen.cargar()
+    if argumentos.is_empty() {
+        std.sys.Stdio.write_out(ayuda())?
+        return
+    }
+    match argumentos[0] {
+        "agregar" => {
+            if argumentos.len() < 2 {
+                std.sys.Stdio.write_out("Falta el texto de la tarea.\n")?
+            } else {
+                let id = lista.agregar(argumentos[1])
+                tareas.almacen.guardar(lista)?
+                std.sys.Stdio.write_out("Tarea $id agregada.\n")?
+            }
+        },
+        "listar" => {
+            std.sys.Stdio.write_out("${lista.texto()}\n")?
+            std.sys.Stdio.write_out("Pendientes: ${lista.pendientes()}\n")?
+        },
+        "hecha" => {
+            if argumentos.len() < 2 {
+                std.sys.Stdio.write_out("Falta el id de la tarea.\n")?
+            } else {
+                let id = std.num.parse_u64(argumentos[1]) ?? 0
+                if lista.marcar(id) {
+                    tareas.almacen.guardar(lista)?
+                    std.sys.Stdio.write_out("Tarea $id marcada como hecha.\n")?
+                } else {
+                    std.sys.Stdio.write_out("No existe la tarea $id.\n")?
+                }
+            }
+        },
+        _ => {
+            std.sys.Stdio.write_out(ayuda())?
+        },
+    }
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        ejecutar(std.os.args())?
+    }
+}
+
+test "agregar, listar y marcar" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        ejecutar(["agregar", "comprar pan"])?
+        ejecutar(["agregar", "regar plantas"])?
+        assert std.sys.Stdio.Capture.stdout_text()? == "Tarea 1 agregada.\nTarea 2 agregada.\n"
+
+        std.sys.Stdio.Capture.clear_stdout()
+        ejecutar(["listar"])?
+        let salida = std.sys.Stdio.Capture.stdout_text()?
+        assert salida.contains("[ ] 1. comprar pan")
+        assert salida.contains("[ ] 2. regar plantas")
+        assert salida.contains("Pendientes: 2")
+
+        std.sys.Stdio.Capture.clear_stdout()
+        ejecutar(["hecha", "2"])?
+        assert std.sys.Stdio.Capture.stdout_text()? == "Tarea 2 marcada como hecha.\n"
+
+        std.sys.Stdio.Capture.clear_stdout()
+        ejecutar(["listar"])?
+        let despues = std.sys.Stdio.Capture.stdout_text()?
+        assert despues.contains("[x] 2. regar plantas")
+        assert despues.contains("Pendientes: 1")
+
+        std.sys.Stdio.Capture.clear_stdout()
+        ejecutar(["hecha", "99"])?
+        assert std.sys.Stdio.Capture.stdout_text()? == "No existe la tarea 99.\n"
+    }
+}
+
+test "persistencia en tareas.json" {
+    provide { std.sys.MemFs } {
+        let lista = tareas.modelo.ListaTareas.vacia()
+        lista.agregar("estudiar Blood")
+        tareas.almacen.guardar(lista)?
+        let otra = tareas.almacen.cargar()
+        assert otra.tareas.len() == 1
+        assert otra.tareas[0].texto == "estudiar Blood"
+        assert tareas.modelo.ListaTareas.pendientes(otra) == 1
+        std.sys.write_text("tareas.json", "json roto")?
+        let recuperada = tareas.almacen.cargar()
+        assert recuperada.tareas.len() == 0
+    }
+}

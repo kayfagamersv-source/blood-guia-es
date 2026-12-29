@@ -34,3 +34,10 @@ jobs:
           blood check
           blood test
           blood lint
+
+      - name: Verificar proyecto práctico (tareas)
+        working-directory: ejemplos/tareas
+        run: |
+          blood check
+          blood test
+          blood lint

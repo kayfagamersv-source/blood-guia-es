@@ -112,7 +112,7 @@ mi-app/
 
 ### Paquete de ejemplos de esta guía
 
-El paquete [`ejemplos/guia/`](../ejemplos/guia/) es exactamente esto: varios archivos con su `namespace guia.*`, un `main.blood` que recorre todo y 18 tests. Ejecútalo:
+El paquete [`ejemplos/guia/`](../ejemplos/guia/) es exactamente esto: varios archivos con su `namespace guia.*`, un `main.blood` que recorre todo y 19 tests. Ejecútalo:
 
 ```powershell
 cd ejemplos\guia
@@ -124,4 +124,4 @@ blood test --list
 
 ## Siguiente paso
 
-Aprende la sintaxis en [03 · El lenguaje](03-lenguaje.md).
+Aprende la sintaxis en [03 · El lenguaje](03-lenguaje.md). Cuando domines el ciclo, construye una aplicación completa en [10 · Proyecto práctico: CLI de tareas](10-proyecto-tareas.md).

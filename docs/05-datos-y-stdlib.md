@@ -60,12 +60,13 @@ s.contains("x"); s.len()
 ```
 
 - `Vec.new<T>()`, `Vec.with_capacity<T>(n)`, `Vec.filled(n, valor)`.
+- `std.NonEmptyVec<T>` (v0.0.26) es un vector que nunca está vacío; `std.Option.cloned(v.get_view(i))` convierte una vista en un valor propio. Ejemplos probados en [09 · Novedades](09-novedades.md).
 - Las claves de `Map`/`Set` necesitan `Eq + Hash`; `Map` conserva el orden de inserción hasta un `.remove` (`std.OrderedMap` lo conserva siempre).
 - `Map`/`Set` no son resistentes a ataques de hash: para claves que vienen de fuera usa `std.SecureMap`.
 
 ### Bytes, compresión y codificación
 
-- `std.bytes.Bytes`: buffer mutable con `push_byte`, `push_str`, `push_bytes`, `push_u64`, `push_u64_le`, `view_of()`, `to_str()`, `std.bytes.of_str(s)`, `Bytes.into_vec(move b)`.
+- `std.bytes.Bytes`: buffer mutable con `push_byte`, `push_str`, `push_bytes`, `push_u64`, `push_u64_le`, `view_of()`, `to_str()`, `std.bytes.of_str(s)`, `Bytes.into_vec(move b)`. Desde v0.0.26, `b.with_vec { mut v => ... }` presta el buffer interno como `mut Vec<u8>`.
 - `std.enc.hex_str(bytes)`, `std.enc.base64_str(bytes)`.
 - Compresión: `std.compress.gzip`, `std.compress.deflate`, `std.compress.zstd`.
 - Utilidades: `std.path.join`, `std.path.parent`, `std.path.normalize`, `std.url`, `std.mime`, `std.time`, `std.rand`, `std.enc`.

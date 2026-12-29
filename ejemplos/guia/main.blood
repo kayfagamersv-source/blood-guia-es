@@ -74,5 +74,15 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
 
     let pag = guia.propiedades.paginas(26)
     linea("paginas(26) = $pag")?
+
+    let (np, nl) = guia.novedades.minimo_y_longitud()
+    linea("NonEmptyVec: primero=$np len=$nl")?
+    let nc = guia.novedades.contar_si_no_vacio([1, 2, 3])
+    linea("NonEmptyVec.from_vec([1,2,3]).len = $nc")?
+    let sc = guia.novedades.segundo_clonado([4, 8, 15]) ?? 0
+    linea("Option.cloned -> $sc")?
+    let hip = guia.novedades.hipotenusa(3.0f64, 4.0f64)
+    linea("hipotenusa(3, 4) = $hip")?
+    linea("Bytes.with_vec = ${guia.novedades.bytes_anexando(66)}")?
     linea("Listo: ejecuta `blood test` para probar todos los ejemplos.")?
 }

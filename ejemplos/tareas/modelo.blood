@@ -1,0 +1,62 @@
+namespace tareas.modelo
+
+/// Una tarea del listado. `@derive(std.Json)` genera `encode`/`decode`.
+@derive(std.Json, Eq, std.Show)
+pub struct Tarea {
+    pub id: u64
+    pub texto: str
+    pub hecha: bool
+}
+
+/// Lista completa, tal como se guarda en `tareas.json`.
+@derive(std.Json, Eq, std.Show)
+pub struct ListaTareas {
+    pub tareas: Vec<Tarea>
+}
+
+pub fn ListaTareas.vacia() -> ListaTareas {
+    ListaTareas { tareas: [] }
+}
+
+/// Añade una tarea al final y devuelve su id (1, 2, 3...).
+pub fn ListaTareas.agregar(mut l: ListaTareas, texto: str) -> u64 {
+    let id = l.tareas.len() + 1
+    l.tareas.push(Tarea { id, texto: texto.clone(), hecha: false })
+    id
+}
+
+/// Marca una tarea como hecha. Devuelve `false` si el id no existe.
+pub fn ListaTareas.marcar(mut l: ListaTareas, id: u64) -> bool {
+    for t in mut l.tareas {
+        if t.id == id {
+            t.hecha = true
+            return true
+        }
+    }
+    false
+}
+
+/// Cuántas tareas quedan por hacer.
+pub fn ListaTareas.pendientes(l: ListaTareas) -> u64 {
+    let n: u64 = 0
+    for t in l.tareas {
+        if !t.hecha {
+            n += 1
+        }
+    }
+    n
+}
+
+/// Representación de texto: una línea por tarea con `[x]` o `[ ]`.
+pub fn ListaTareas.texto(l: ListaTareas) -> str {
+    let lineas: Vec<str> = []
+    for t in l.tareas {
+        let marca = if t.hecha { "x" } else { " " }
+        lineas.push("[$marca] ${t.id}. ${t.texto}")
+    }
+    if lineas.is_empty() {
+        "No hay tareas."
+    } else {
+        std.text.join(lineas, "\n")
+    }
+}

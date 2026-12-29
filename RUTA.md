@@ -1,8 +1,8 @@
 # Ruta de aprendizaje
 
-¿Llegaste aquí buscando Blood en español? Esta es la ruta recomendada, de cero a tu primer programa compilado. Cada etapa enlaza el capítulo de la guía y el ejemplo que puedes ejecutar para comprobar que todo funciona.
+¿Llegaste aquí buscando Blood en español? Esta es la ruta recomendada, de cero a un proyecto propio compilado. Cada etapa enlaza el capítulo de la guía y el ejemplo que puedes ejecutar para comprobar que todo funciona.
 
-> Tiempo total estimado: **2 a 3 horas**. Puedes hacer las etapas en orden o saltar a la que necesites.
+> Tiempo total estimado: **3 a 4 horas**. Puedes hacer las etapas en orden o saltar a la que necesites. Si ya programas, ve directo a la [Etapa 2](#etapa-2--el-lenguaje-sintaxis-errores-y-efectos-1-h).
 
 ## Etapa 0 · Instala Blood (15 min)
 
@@ -27,7 +27,7 @@ clang --version     # necesario para compilar nativo
 ```powershell
 cd ejemplos\guia
 blood check
-blood test
+blood test          # 19 tests
 blood run
 ```
 
@@ -70,13 +70,37 @@ blood build guia.main -o guia.exe --release
 
 **Listo cuando:** tienes un `.exe` propio funcionando y sabes añadir una dependencia con `blood pkg add --dry-run`.
 
-## Etapa 5 · Trampas, recursos y vuelta al repositorio oficial (15 min)
+## Etapa 5 · Proyecto final: CLI de tareas + novedades (1 h)
+
+1. Sigue [10 · Proyecto práctico: CLI de tareas](docs/10-proyecto-tareas.md) y construye (o copia) [`ejemplos/tareas/`](ejemplos/tareas/).
+2. Ejecútala de verdad:
+
+```powershell
+cd ejemplos\tareas
+blood test
+blood run -- agregar "comprar pan"
+blood run -- agregar "regar plantas"
+blood run -- listar
+blood run -- hecha 1
+blood run -- listar
+blood build tareas.main -o tareas.exe
+.\tareas.exe listar
+```
+
+3. Lee [09 · Novedades y actualizaciones](docs/09-novedades.md) y prueba el módulo [`novedades.blood`](ejemplos/guia/novedades.blood): `NonEmptyVec`, `Option.cloned`, `Bytes.with_vec`, `f64` y `blood pkg search`.
+4. Amplía la CLI con uno de los ejercicios del capítulo 10 (`deshacer`, `borrar`, `--json`…) y añade su test.
+
+**Listo cuando:** la CLI de tareas funciona, sus 2 tests pasan y sabes cómo leer el changelog y actualizar un proyecto.
+
+## Etapa 6 · Trampas, glosario y vuelta al repositorio oficial (20 min)
 
 1. Lee [08 · Trampas y recursos](docs/08-trampas-y-recursos.md).
-2. Guarda la referencia rápida de [`ANEXO.md`](ANEXO.md).
-3. Vuelve al proyecto original y apóyalo:
+2. Consulta el [11 · Glosario y preguntas frecuentes](docs/11-glosario-y-faq.md) cuando tengas dudas de terminología.
+3. Guarda la referencia rápida de [`ANEXO.md`](ANEXO.md).
+4. Vuelve al proyecto original y apóyalo:
    - Repositorio oficial: <https://github.com/anomalyco/blood>
    - Dale una **estrella**, comparte esta guía y reporta fallos con un caso mínimo en <https://github.com/anomalyco/blood/issues>.
+   - Consulta el [changelog oficial](https://blood-lang.org/changelog) de vez en cuando.
 
 ## Ejercicios para practicar
 
@@ -84,10 +108,13 @@ blood build guia.main -o guia.exe --release
 |---|---|---|
 | Fácil | Añade `potencia(base: u64, exp: u64) -> u64` con un `loop` con estado | `basicos.blood` |
 | Fácil | Añade un test que lea `config.json` ausente y devuelva 25 | `recetas.blood` |
+| Fácil | Añade el comando `deshacer <id>` a la CLI de tareas | `tareas/modelo.blood` + `main.blood` |
 | Medio | Escribe `es_palindromo(s: str) -> bool` y pruébalo con `assert` | `efectos.blood` |
 | Medio | Añade `@derive(std.Json)` a `Punto` y comprueba `encode`/`decode` | `basicos.blood` + `datos.blood` |
 | Medio | Escribe un property test de que `contar_palabras` nunca devuelve más entradas que palabras | `recetas.blood` |
+| Medio | Añade `borrar <id>` y la salida `--json` con `std.json.format_pretty` | `tareas/` |
 | Avanzado | Cambia `race` por `race_ok` y añade un brazo que falle | `concurrencia.blood` |
+| Avanzado | Añade `NonEmptyVec` a una función tuya para que el tipo impida listas vacías | `novedades.blood` |
 
 Para cada ejercicio: edita, ejecuta `blood test` y termina con `blood check` y `blood lint`.
 
@@ -95,13 +122,15 @@ Para cada ejercicio: edita, ejecuta `blood test` y termina con `blood check` y `
 
 ```text
 blood-guia-es/
-  README.md            ← portada e índice
-  RUTA.md              ← esta ruta de aprendizaje
-  ANEXO.md             ← referencia rápida para enlazar desde otros repos
-  docs/                ← capítulos 01 a 08
-  ejemplos/guia/       ← paquete Blood con 18 tests (todo el código de la guía)
-  ejemplos/cli/        ← CLI de ejemplo (archivo o stdin)
-  LICENSE              ← MIT
+  README.md              ← portada e índice
+  RUTA.md                ← esta ruta de aprendizaje
+  ANEXO.md               ← referencia rápida para enlazar desde otros repos
+  CONTRIBUTING.md        ← cómo contribuir a la guía
+  docs/                  ← capítulos 01 a 11
+  ejemplos/guia/         ← paquete Blood con 19 tests (todo el código de los capítulos)
+  ejemplos/tareas/       ← proyecto final: CLI de tareas con JSON (2 tests)
+  ejemplos/cli/          ← CLI de archivo o stdin (1 test)
+  LICENSE                ← MIT
 ```
 
 ## ¿Te sirvió? Vuelve al repositorio oficial

@@ -93,6 +93,7 @@
 |---|---|
 | Repositorio | <https://github.com/anomalyco/blood> |
 | Web | <https://blood-lang.org> |
+| Changelog y descargas | <https://blood-lang.org/changelog> · [GitHub Releases](https://github.com/anomalyco/blood/releases) |
 | Guía oficial | [`docs/guide/README.md`](https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md) |
 | Ejemplos oficiales | [`examples/README.md`](https://github.com/anomalyco/blood/blob/dev/examples/README.md) |
 | Skill para agentes | [`skills/blood/SKILL.md`](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) |
@@ -102,6 +103,8 @@
 | Guía de Windows | [`docs/windows-bootstrap.md`](https://github.com/anomalyco/blood/blob/dev/docs/windows-bootstrap.md) |
 | Issues | <https://github.com/anomalyco/blood/issues> |
 | Seguridad | [`.github/SECURITY.md`](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md) |
+
+En español tienes el resumen del changelog y las novedades de la v0.0.26 en [09 · Novedades y actualizaciones](09-novedades.md), y un proyecto completo en [10 · Proyecto práctico](10-proyecto-tareas.md).
 
 ## Comandos integrados de ayuda
 

@@ -1,0 +1,5 @@
+Package {
+    name: "tareas"
+    version: "0.1.0"
+    entry: "tareas.main"
+}
